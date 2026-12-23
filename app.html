@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZINETT (ZT)</title>
+<meta name="theme-color" content="#1c1406">
+<style>
+:root{--bg:#fbf6ea;--ink:#241a08;--gold:#e0a922;--line:#d9c99f;--card:#fffdf7}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1406;--ink:#f8edd0;--line:#5a4618;--card:#2a1f0a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,serif}
+main{max-width:430px;margin:auto;padding:32px 20px 48px;text-align:center}
+.coin{width:132px;height:132px;margin:auto;border-radius:50%;background:var(--gold);color:#241a08;border:8px double #7a5608;display:grid;place-items:center;font-size:64px;font-weight:bold}
+h1{font-size:42px;margin:16px 0 0;letter-spacing:2px}
+h2{font-size:22px;margin:40px 0 8px}
+.btn{display:block;width:100%;margin-top:12px;padding:16px;border-radius:40px;border:2px solid var(--gold);background:var(--gold);color:#241a08;font:bold 18px Georgia,serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+code{display:block;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <div class="coin" aria-hidden="true">Z</div>
+  <h1>ZINETT</h1>
+  <p>Le token ZT sur BNB Smart Chain.</p>
+
+  <a class="btn" href="https://metamask.app.link/dapp/app.uniswap.org/swap?chain=bnb&inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x4F4280a76a78408138AeAb249EB2aB7F81C140f5">Acheter ZT avec MetaMask</a>
+  <a class="btn alt" href="https://app.uniswap.org/swap?chain=bnb&inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x4F4280a76a78408138AeAb249EB2aB7F81C140f5" target="_blank" rel="noopener">Acheter sur Uniswap</a>
+  <p>Il faut des USDT et un peu de BNB sur BNB Smart Chain.</p>
+
+  <h2>Adresse du contrat</h2>
+  <code id="addr">0x4F4280a76a78408138AeAb249EB2aB7F81C140f5</code>
+  <button class="btn alt" id="copy">Copier l’adresse</button>
+
+  <h2>Suivre ZINETT</h2>
+  <p><a href="https://x.com/ZINETTTOKEN">X : @ZINETTTOKEN</a><br><a href="https://zinett-token.github.io">Site officiel</a></p>
+
+  <p><small>Ne partagez jamais votre phrase secrète. L’achat de crypto comporte un risque de perte et aucun gain n’est garanti.</small></p>
+</main>
+<script>
+document.getElementById('copy').onclick = async function(){
+  try {
+    await navigator.clipboard.writeText(document.getElementById('addr').textContent);
+    this.textContent = 'Adresse copiée';
+  } catch (e) {
+    this.textContent = 'Appuyez longuement sur l’adresse pour la copier';
+  }
+};
+</script>
+</body>
+</html>
